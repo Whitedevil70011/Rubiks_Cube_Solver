@@ -1,3 +1,11 @@
+/*
+ * Rubik's Cube Solver
+ * 
+ * NOTE: Two representations are implemented:
+ * - 3D Array Representation: cube[face][row][col] - used in RubiksCube3dArray
+ * - 1D Array Representation: (to be implemented)
+ */
+
 #include "bits/stdc++.h"
 
 using namespace std;
@@ -9,20 +17,20 @@ public:
     enum class Color
     {
         WHITE,
-        YELLOW,
+        GREEN,
         RED,
-        ORANGE,
         BLUE,
-        GREEN
+        ORANGE,
+        YELLOW
     };
     enum class Face
     {
         UP,
-        DOWN,
-        FRONT,
-        BACK,
         LEFT,
-        RIGHT
+        FRONT,
+        RIGHT,
+        BACK,
+        DOWN
     };
 
     enum class Move
