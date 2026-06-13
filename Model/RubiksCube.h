@@ -6,6 +6,9 @@
  * - 1D Array Representation: (to be implemented)
  */
 
+#ifndef RUBIKCUBE_H
+#define RUBIKCUBE_H
+
 #include "bits/stdc++.h"
 
 using namespace std;
@@ -148,3 +151,5 @@ public:
 
 
 };
+
+#endif

@@ -4,7 +4,7 @@
 
 #include <bits/stdc++.h>
 #include "../Model/RubiksCube.h"
-#include "DFSSolver.cpp"
+#include "DFSSolver.h"
 
 template<typename T, typename H>
 

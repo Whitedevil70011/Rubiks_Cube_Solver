@@ -1,8 +1,10 @@
+#include <bits/stdc++.h>
 #include "RubiksCube.h"
-#include<bits/stdc++.h>
-using namespace std;
-#include "RubiksCube1dArray.cpp"
 #include "RubiksCube3dArray.cpp"
+#include "RubiksCube.cpp"
+
+using namespace std;
+
 int main() {
     RubiksCube *cube = new RubiksCube3dArray();
     cube->print();
@@ -11,5 +13,4 @@ int main() {
     // cube->print();
 
     return 0;
-
 }
