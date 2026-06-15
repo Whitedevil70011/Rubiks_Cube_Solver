@@ -9,7 +9,7 @@
 #ifndef RUBIKCUBE_H
 #define RUBIKCUBE_H
 
-#include "bits/stdc++.h"
+#include <bits/stdc++.h>
 
 using namespace std;
 
@@ -147,8 +147,7 @@ public:
      */
     uint8_t getCornerOrientation(uint8_t ind) const;
 
-
-
+    virtual bool operator==(const RubiksCube &other) const = 0;
 
 };
 

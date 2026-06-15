@@ -298,25 +298,73 @@ uint8_t RubiksCube::getCornerIndex(uint8_t ind) const {
     string corner = getCornerColorString(ind);
 
     uint8_t ret = 0;
-    for (auto c: corner) {
+
+    // Bit 2 (4's place):
+    // 0 -> White (W)
+    // 1 -> Yellow (Y)
+    for (auto c : corner) {
         if (c != 'W' && c != 'Y') continue;
         if (c == 'Y') {
-            ret |= (1 << 2);
+            ret |= (1 << 2);   // Set bit 2 if color is Yellow
         }
     }
 
-    for (auto c: corner) {
+    // Bit 1 (2's place):
+    // 0 -> Red (R)
+    // 1 -> Orange (O)
+    for (auto c : corner) {
         if (c != 'R' && c != 'O') continue;
         if (c == 'O') {
-            ret |= (1 << 1);
+            ret |= (1 << 1);   // Set bit 1 if color is Orange
         }
     }
 
-    for (auto c: corner) {
+
+//     Suppose the 8 corner pieces are numbered:
+
+// 0 = WRB
+// 1 = WRG
+// 2 = WOB
+// 3 = WOG
+// 4 = YRB
+// 5 = YRG
+// 6 = YOB
+// 7 = YOG
+// White = Up
+// Yellow = Down
+// Red = Left
+// Orange = Right
+// Blue = Front
+// Green = Back
+// In the solved cube:
+
+// Position : 0 1 2 3 4 5 6 7
+// Corner   : 0 1 2 3 4 5 6 7
+    // Bit 0 (1's place):
+    // 0 -> Blue (B)
+    // 1 -> Green (G)
+    for (auto c : corner) {
         if (c != 'B' && c != 'G') continue;
         if (c == 'G') {
-            ret |= (1 << 0);
+            ret |= (1 << 0);   // Set bit 0 if color is Green
         }
     }
+
     return ret;
+}
+uint8_t RubiksCube::getCornerOrientation(uint8_t ind) const {
+    string corner = getCornerColorString(ind);
+
+    string actual_str = "";
+
+    for (auto c: corner) {
+        if (c != 'W' && c != 'Y') continue;
+        actual_str.push_back(c);
+    }
+
+    if (corner[1] == actual_str[0]) {
+        return 1;
+    } else if (corner[2] == actual_str[0]) {
+        return 2;
+    } else return 0;
 }

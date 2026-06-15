@@ -3,7 +3,7 @@
 #define RUBIKS_CUBE_SOLVER_IDDFSSOLVER_H
 
 #include <bits/stdc++.h>
-#include "../Model/RubiksCube.h"
+#include "Model/RubiksCube.h"
 #include "DFSSolver.h"
 
 template<typename T, typename H>

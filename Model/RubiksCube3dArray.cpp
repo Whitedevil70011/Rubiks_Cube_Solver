@@ -29,6 +29,19 @@ RubiksCube3dArray(){
     }
 }
 
+    Color getColor(Face face, int row, int col) const override {
+        char c = cube[static_cast<int>(face)][row][col];
+        switch(c) {
+            case 'W': return Color::WHITE;
+            case 'Y': return Color::YELLOW;
+            case 'R': return Color::RED;
+            case 'O': return Color::ORANGE;
+            case 'B': return Color::BLUE;
+            case 'G': return Color::GREEN;
+            default: throw invalid_argument("Invalid color character");
+        }
+    }
+
 
     bool isSolved() const override {
         for (int i = 0; i < 6; i++) {
@@ -209,24 +222,7 @@ RubiksCube3dArray(){
     }
 
 
-    RubiksCube::Color getColor(RubiksCube::Face face, int row, int col) const override {
-        char color = cube[int(face)][row][col];
-        switch (color) {
-            case 'B':
-                return RubiksCube::Color::BLUE;
-            case 'R':
-                return RubiksCube::Color::RED;
-            case 'G':
-                return RubiksCube::Color::GREEN;
-            case 'O':
-                return RubiksCube::Color::ORANGE;
-            case 'Y':
-                return RubiksCube::Color::YELLOW;
-            default:
-                return RubiksCube::Color::WHITE;
-        }
-    }
-bool operator==(const RubiksCube3dArray &r1) const {
+    bool operator==(const RubiksCube3dArray &r1) const {
         for (int i = 0; i < 6; i++) {
             for (int j = 0; j < 3; j++) {
                 for (int k = 0; k < 3; k++) {
@@ -246,6 +242,20 @@ bool operator==(const RubiksCube3dArray &r1) const {
             }
         }
         return *this;
+    }
+
+    bool operator==(const RubiksCube &other) const override {
+        const RubiksCube3dArray *otherCube = dynamic_cast<const RubiksCube3dArray*>(&other);
+        if (!otherCube) return false;
+        
+        for (int i = 0; i < 6; i++) {
+            for (int j = 0; j < 3; j++) {
+                for (int k = 0; k < 3; k++) {
+                    if (cube[i][j][k] != otherCube->cube[i][j][k]) return false;
+                }
+            }
+        }
+        return true;
     }
 };
 
