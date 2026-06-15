@@ -1,5 +1,5 @@
 #include <bits/stdc++.h>
-#include "Model/RubiksCube.h"
+#include "../Model/RubiksCube.h"
 
 #ifndef RUBIKS_CUBE_SOLVER_DFSSOLVER_H
 #define RUBIKS_CUBE_SOLVER_DFSSOLVER_H

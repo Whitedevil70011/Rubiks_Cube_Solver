@@ -85,7 +85,7 @@ void PatternDatabase::toFile(const string &filePath) const {
     writer.close();
 }
 bool PatternDatabase::fromFile(const string &filePath) {
-    ifstream reader(filePath, ios::in | ios::ate);
+    ifstream reader(filePath, ios::in | ios::binary | ios::ate);
 /// it use to reload the data bse from local storage 
     if(!reader.is_open())
         return false;

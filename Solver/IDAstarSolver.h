@@ -11,8 +11,8 @@ template<typename T, typename H>
 class IDAstarSolver {
 private:
     CornerPatternDatabase cornerDB;
-    vector<RubiksCube::MOVE> moves;
-    unordered_map<T, RubiksCube::MOVE, H> move_done;
+    vector<RubiksCube::Move> moves;
+    unordered_map<T, RubiksCube::Move, H> move_done;
     unordered_map<T, bool, H> visited;
 
     struct Node {
@@ -56,12 +56,12 @@ private:
             if (visited[node.cube]) continue;
 
             visited[node.cube] = true;
-            move_done[node.cube] = RubiksCube::MOVE(p.second);
+            move_done[node.cube] = RubiksCube::Move(p.second);
 
             if (node.cube.isSolved()) return make_pair(node.cube, bound);
             node.depth++;
             for (int i = 0; i < 18; i++) {
-                auto curr_move = RubiksCube::MOVE(i);
+                auto curr_move = RubiksCube::Move(i);
                 node.cube.move(curr_move);
                 if (!visited[node.cube]) {
                     node.estimate = cornerDB.getNumMoves(node.cube);
@@ -88,6 +88,7 @@ public:
         cornerDB.fromFile(fileName);
     }
 
+    vector<RubiksCube::Move> solve() {
         int bound = 1;
         auto p = IDAstar(bound);
         while (p.second != bound) {
@@ -102,13 +103,14 @@ public:
         assert(solved_cube.isSolved());
         T curr_cube = solved_cube;
         while (!(curr_cube == rubiksCube)) {
-            RubiksCube::MOVE curr_move = move_done[curr_cube];
+            RubiksCube::Move curr_move = move_done[curr_cube];
             moves.push_back(curr_move);
             curr_cube.invert(curr_move);
         }
         rubiksCube = solved_cube;
         reverse(moves.begin(), moves.end());
         return moves;
+    }
 
 
 
@@ -130,4 +132,4 @@ public:
 
 
 };
-#endif;
+#endif
