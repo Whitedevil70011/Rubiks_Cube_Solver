@@ -42,6 +42,10 @@ RubiksCube3dArray(){
         }
     }
 
+    void setColor(Face face, int row, int col, Color color) override {
+        cube[static_cast<int>(face)][row][col] = getColorLetter(color);
+    }
+
 
     bool isSolved() const override {
         for (int i = 0; i < 6; i++) {

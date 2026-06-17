@@ -35,7 +35,7 @@ private:
     void resetStructure() {
         moves.clear();
         move_done.clear();
-
+        visited.clear();
     }
        
 // returns {solved cube, bound}: if the cube was solved

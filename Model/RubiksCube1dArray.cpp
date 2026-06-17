@@ -33,19 +33,22 @@ public:
         for (int i = 0; i < 3; i++) cube[getIndex(ind, 2 - i, 0)] = temp[getIndex(0, 2, 2 - i)];
     }
 
-
-    public:
-    char cube[54];
-    RubiksCube1dArray() {
-        for (int i = 0; i < 6; i++) {
-            for (int j = 0; j < 3; j++) {
-                for (int k = 0; k < 3; k++) {
-                    cube[getIndex(i, j, k)] = getColorLetter(static_cast<RubiksCube::Color>(i));
-                }
-            }
+    Color getColor(Face face, int row, int col) const override {
+        char c = cube[getIndex(static_cast<int>(face), row, col)];
+        switch(c) {
+            case 'W': return Color::WHITE;
+            case 'Y': return Color::YELLOW;
+            case 'R': return Color::RED;
+            case 'O': return Color::ORANGE;
+            case 'B': return Color::BLUE;
+            case 'G': return Color::GREEN;
+            default: throw invalid_argument("Invalid color character");
         }
     }
 
+    void setColor(Face face, int row, int col, Color color) override {
+        cube[getIndex(static_cast<int>(face), row, col)] = getColorLetter(color);
+    }
 
       bool isSolved() const override {
         for (int i = 0; i < 6; i++) {
@@ -227,23 +230,6 @@ RubiksCube &u() override {
     }
 
 
-    RubiksCube::Color getColor(RubiksCube::Face face, int row, int col) const override {
-        char color = cube[getIndex(static_cast<int>(face), row, col)];
-        switch (color) {
-            case 'B':
-                return RubiksCube::Color::BLUE;
-            case 'R':
-                return RubiksCube::Color::RED;
-            case 'G':
-                return RubiksCube::Color::GREEN;
-            case 'O':
-                return RubiksCube::Color::ORANGE;
-            case 'Y':
-                return RubiksCube::Color::YELLOW;
-            default:
-                return RubiksCube::Color::WHITE;
-        }
-    }
      bool operator==(const RubiksCube1dArray &r1) const {
         for (int i = 0; i < 54; i++) {
             if (cube[i] != r1.cube[i]) return false;

@@ -58,7 +58,9 @@ public:
         B2
     };
 
-    virtual   Color getColor(Face face, int row, int col) const = 0;
+    virtual Color getColor(Face face, int row, int col) const = 0;
+
+    virtual void setColor(Face face, int row, int col, Color color) = 0;
 
         /*
      * Returns the first letter of the given COLOR
