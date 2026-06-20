@@ -1,0 +1,85 @@
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.container button {
+  padding: 10px 16px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.15s ease;
+}
+
+.container button:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.container button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* First button (Solve) — primary style */
+.container button:first-child {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+.container button:first-child:hover {
+  background: #334155;
+  border-color: #334155;
+}
+
+/* Second button (Scramble) — accent style */
+.container button:nth-child(2) {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.container button:nth-child(2):hover {
+  background: #e2e8f0;
+}
+
+.message {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}

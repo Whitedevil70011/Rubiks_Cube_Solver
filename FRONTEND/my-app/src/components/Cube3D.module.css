@@ -1,0 +1,43 @@
+.perspective {
+  perspective: 500px;
+  margin: 20px auto;
+}
+
+.cube {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-25deg) rotateY(35deg);
+  animation: slow-spin 20s linear infinite;
+}
+
+@keyframes slow-spin {
+  0%   { transform: rotateX(-25deg) rotateY(35deg); }
+  100% { transform: rotateX(-25deg) rotateY(395deg); }
+}
+
+.cube:hover {
+  animation-play-state: paused;
+}
+
+.faceContainer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.face {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  padding: 2.5px;
+  background-color: #0f172a;
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+}
+
+.cell {
+  border-radius: 3px;
+  border: 1.5px solid #0f172a;
+}
